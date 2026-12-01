@@ -36,6 +36,7 @@ export default function ImprintPage() {
                         <div className="mt-4 text-pq-dark-purple leading-relaxed">
                             <p className="font-semibold">Vertreten durch:</p>
                             <p>Felizia Braun</p>
+                            <p>Tjorven Oevermann</p>
                         </div>
                     </div>
 
@@ -45,13 +46,21 @@ export default function ImprintPage() {
                             Kontakt
                         </h2>
                         <p className="text-pq-dark-purple leading-relaxed">
-                            
                             {"E-Mail: "}
                             <a
-                                href="mailto:franz@pushquantum.tech"
+                                href="mailto:felizia@pushquantum.tech"
                                 className="text-pq-bright-pink hover:underline"
                             >
                                 felizia@pushquantum.tech
+                            </a>
+                            <span className="mx-2 text-pq-dark-purple/40" aria-hidden="true">
+                                |
+                            </span>
+                            <a
+                                href="mailto:tjorven@pushquantum.tech"
+                                className="text-pq-bright-pink hover:underline"
+                            >
+                                tjorven@pushquantum.tech
                             </a>
                         </p>
                     </div>
