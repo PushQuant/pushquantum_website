@@ -67,7 +67,7 @@ const departmentHeads = [
         email: "jannik@pushquantum.tech",
     },
     {
-        name: "Elena",
+        name: "Elena Geimer",
         role: "Outreach",
         image: "/department_leads/Elena.png",
         roleColor: "bg-pq-dark-purple",
