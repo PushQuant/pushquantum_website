@@ -13,6 +13,7 @@ export type EventTag =
     | "Entrepreneurship"
     | "Community"
     | "Outreach"
+    | "Quantum Tuesday"
     | "Professional Develpoment"
     | "Leadership"
     | "Hackathon"
@@ -69,6 +70,7 @@ export interface EventData {
     // Individual event page
     heroDescription?: string; // supports **bold** markers
     signUpUrl?: string;
+    learnMoreUrl?: string; // optional listing-card destination; defaults to the generated detail page
     signUpDisabled?: boolean; // shows the sign-up button greyed out and unclickable
 
     // Key Facts
@@ -382,43 +384,210 @@ export const events: EventData[] = [
     // ============================================================
     {
         slug: "journal-club-seminar",
-        title: "Journal Club / Seminar",
+        title: "Seminar: Winter Semester Kick-off",
         shortDescription:
-            "An interdisciplinary series of talks discussing experimental and theoretical physics and hosting speakers from both academia and industry.",
-        image: "/images/events/events_seminar1.JPG",
+            "The seminar returns with Mario Camilo Pardo Rodríguez on trusting quantum simulators and David Chudožilov on QKD hardware security.",
+        image: PH2,
         tags: ["Recurring event", "Community"],
-        date: "Thursday 22 October, 2026",
-        dateISO: "2026-10-22",
+        date: "Thursday 12 November, 2026",
+        dateISO: "2026-11-12",
         heroDescription:
-            "An interdisciplinary series of talks on **Quantum Science and Technology, Condensed Matter, and Quantum Computing**, discussing both experimental and theoretical physics, hosting speakers from both academia and industry.",
-        signUpUrl: "https://pushquantum.substack.com/",
+            "The seminar returns in its winter format: **two Master's or PhD students, 20 minutes each**. Mario Camilo Pardo Rodríguez asks whether we can trust quantum simulators, and David Chudožilov discusses QKD hardware security.",
+        signUpUrl: "https://forms.gle/yuungwCawiVMu59s9",
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/winter-semester-kick-off-mario-camilo",
         keyFacts: {
-            when: "Thursday, 22 October 2026",
-            whenLink: {
-                label: "Join our newsletter",
-                url: "https://pushquantum.substack.com/",
-            },
-            where: "ZQE Zentrum für Quantum Engineering, Garching-Forschungszentrum",
+            when: "Thursday 12 November 2026, 18:00",
+            where: "ZQE seminar room, Garching-Forschungszentrum",
             forWhom:
                 "Master’s and PhD students interested in the latest scientific discoveries in quantum.",
             whatToExpect:
-                "Bi-weekly talks by leading scientists, followed by Q&A and in-depth scientific discussions. Previous speakers include Prof. Monika Aidelsburger, Prof. Rahul Trivedi, Prof. Michael Knapp, Prof. Jan von Delft, and Prof. Johannes Knolle. We offer coffee and snacks for all participants!",
+                "Two 20-minute student talks followed by questions and discussion.",
         },
-        gallery: [
-            {
-                src: "/images/events/events_seminar2.jpg",
-                alt: "Journal Club participants attending a scientific talk",
-            },
-            {
-                src: "/images/events/events_seminar3.jpg",
-                alt: "Speaker presenting at a PushQuantum seminar",
-            },
-        ],
+    },
+
+    {
+        slug: "pushquantum-conference-hackathon-2026",
+        title: "PushQuantum Conference + Hackathon 2026",
+        shortDescription:
+            "Three days at the Garching Research Campus: a one-day conference followed by 24 hours of hacking on real quantum challenges.",
+        image: PH1,
+        tags: ["Hackathon", "Community"],
+        date: "Friday 20 - Sunday 22 November, 2026",
+        dateISO: "2026-11-20",
+        signUpUrl:
+            "https://docs.google.com/forms/d/e/1FAIpQLScQZfBAFH1mqYaGkGaKFY_72TNoa969YvVwJaF8S1DwU2eLww/viewform",
+        learnMoreUrl: "/hackathon",
+        heroDescription:
+            "A one-day conference with talks, a Science Slam, posters and partner meet & greet, followed by **24 hours of hacking** with mentoring, demos and awards.",
+        keyFacts: {
+            when: "Friday 20 - Sunday 22 November 2026",
+            where: "Garching Research Campus",
+            whatToExpect:
+                "Conference talks, a Science Slam, posters and partner networking, followed by 24 hours of hacking on real quantum challenges.",
+        },
+        // TODO: Replace the placeholder with the 2026 conference and hackathon cover photo.
     },
 
     // ============================================================
     // ---- PAST EVENTS ----
     // ============================================================
+    // Events added from the November 2026 audit intentionally use placeholders
+    // until approved event photography is available.
+    {
+        slug: "quantum-tuesday-project-finale-2026",
+        title: "Quantum Tuesday: Quanten(t)räume Project Finale",
+        shortDescription:
+            "The final Quantum Tuesday closed three years of the Quanten(t)räume project together with all project partners, including PushQuantum.",
+        image: PH1,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Tuesday 10 November, 2026",
+        dateISO: "2026-11-10",
+        isPast: true,
+        learnMoreUrl:
+            "https://www.deutsches-museum.de/museumsinsel/programm/veranstaltung/quantendienstag",
+    },
+
+    {
+        slug: "quantum-tuesday-qubit-to-quantum-computer-2026",
+        title: "Quantum Tuesday: From Qubit to Quantum Computer",
+        shortDescription:
+            "Elena Geimer and Dr. Moritz Dorband explored quantum computing and encryption in the Deutsches Museum's aviation gallery.",
+        image: PH2,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Tuesday 15 September, 2026",
+        dateISO: "2026-09-15",
+        isPast: true,
+        learnMoreUrl:
+            "https://www.deutsches-museum.de/museumsinsel/programm/veranstaltung/quantendienstag",
+    },
+
+    {
+        slug: "seminar-designer-quantum-matter-2026",
+        title: "Seminar: Designer Quantum Matter in 2D van der Waals Heterostructures",
+        shortDescription:
+            "Mikołaj Metelski discussed many-body physics in moiré materials and offered an honest look at life as an experimental PhD student.",
+        image: PH3,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 30 July, 2026",
+        dateISO: "2026-07-30",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/understanding-modeling-and-using-0db",
+    },
+
+    {
+        slug: "seminar-understanding-quantum-noise-2026",
+        title: "Seminar: Understanding, Modeling and Using Quantum Noise",
+        shortDescription:
+            "Dr. Rahul Trivedi introduced open quantum systems and explained how his group models and even exploits noise for computation.",
+        image: PH4,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 16 July, 2026",
+        dateISO: "2026-07-16",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/understanding-modeling-and-using",
+    },
+
+    {
+        slug: "seminar-quantics-tensor-cross-interpolation-2026",
+        title: "Seminar: Quantics Tensor Cross Interpolation",
+        shortDescription:
+            "Prof. Jan von Delft showed how tensor networks and machine learning create quantum-inspired tools that can dramatically reduce numerical costs.",
+        image: PH1,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 2 July, 2026",
+        dateISO: "2026-07-02",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/quantics-tensor-cross-interpolation",
+    },
+
+    {
+        slug: "zamanand-super-science-summer-club-2026",
+        title: "Zamanand Festival: AHA Super Science Summer Club",
+        shortDescription:
+            "PushQuantum took quantum science to the streets with two booths in the AHA Super Science Summer Club on Munich's Ludwigstraße.",
+        image: PH2,
+        tags: ["Outreach"],
+        date: "Saturday 20 June, 2026",
+        dateISO: "2026-06-20",
+        isPast: true,
+        learnMoreUrl: "https://www.linkedin.com/company/push-quantum/",
+        // TODO: Add photos from the LinkedIn post "Taking Quantum Science to the Streets".
+    },
+
+    {
+        slug: "seminar-quantum-magneto-oscillations-2026",
+        title: "Seminar: Quantum Magneto-Oscillations, an Unconventional Journey",
+        shortDescription:
+            "Dr. Léo Mangeolle covered magneto-oscillations as a Fermi-surface probe before moving to magnetic breakdown and anomalous frequencies.",
+        image: PH3,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 18 June, 2026",
+        dateISO: "2026-06-18",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/quantum-magneto-oscillations-an-unconventional",
+    },
+
+    {
+        slug: "seminar-collinear-p-wave-magnetism-2026",
+        title: "Seminar: Collinear p-wave Magnetism and Magnetic Bloch Oscillations",
+        shortDescription:
+            "Prof. Johannes Knolle explained why collinear odd-wave magnets can exist and how they exhibit magnetic Bloch oscillations.",
+        image: PH4,
+        tags: ["Recurring event", "Community"],
+        date: "Wednesday 3 June, 2026",
+        dateISO: "2026-06-03",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/collinear-p-wave-magnetism-and-magnetic",
+    },
+
+    {
+        slug: "seminar-quandela-full-stack-photonic-quantum-computing-2026",
+        title: "Seminar: Quandela's Full-Stack Approach to Photonic Quantum Computing",
+        shortDescription:
+            "Quandela's Dr. Bianca Scaparra and Dr. Brian Ventura connected quantum-dot single-photon sources with quantum machine learning applications.",
+        image: PH1,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 28 May, 2026",
+        dateISO: "2026-05-28",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/from-quantum-dots-to-quantum-machine",
+    },
+
+    {
+        slug: "seminar-shaping-matter-2d-superlattices-2026",
+        title: "Seminar: Shaping Matter at the Nanoscale in 2D Superlattices",
+        shortDescription:
+            "Dr. Elena Blundo explained how stacking van der Waals crystals creates new materials with tunable electronic and optical properties.",
+        image: PH2,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 7 May, 2026",
+        dateISO: "2026-05-07",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/shaping-matter-and-its-electronic",
+    },
+
+    {
+        slug: "seminar-quantum-simulation-atom-by-atom-2026",
+        title: "Seminar: Quantum Simulation, Atom by Atom",
+        shortDescription:
+            "Prof. Monika Aidelsburger opened the summer series with neutral-atom quantum simulators, artificial magnetic fields and lattice gauge theories.",
+        image: PH3,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 23 April, 2026",
+        dateISO: "2026-04-23",
+        isPast: true,
+        learnMoreUrl:
+            "https://pushquantum.substack.com/p/quantum-simulation-engineering-and",
+    },
+
     {
         slug: "school-visits",
         title: "School Visits",
@@ -465,6 +634,107 @@ export const events: EventData[] = [
         date: "February 2026",
         dateISO: "2026-02-01",
         isPast: true,
+    },
+
+    {
+        slug: "day-of-quantum-physics-lmu-2025",
+        title: "Day of Quantum Physics at LMU",
+        shortDescription:
+            "PushQuantum joined LMU München and MCQST for a public day dedicated to quantum physics.",
+        image: PH4,
+        tags: ["Outreach"],
+        date: "Saturday 8 November, 2025",
+        dateISO: "2025-11-08",
+        isPast: true,
+        learnMoreUrl: "https://www.linkedin.com/company/push-quantum/",
+        // TODO: Add an event photo and details about PushQuantum's activities at the event.
+    },
+
+    {
+        slug: "journal-club-eduardo-sanchez-saez-2025",
+        title: "Journal Club with Eduardo Sánchez Sáez",
+        shortDescription:
+            "A Journal Club session led by Eduardo Sánchez Sáez opened the winter 2025 programme.",
+        image: PH1,
+        tags: ["Recurring event", "Community"],
+        date: "Thursday 30 October, 2025",
+        dateISO: "2025-10-30",
+        isPast: true,
+        learnMoreUrl: "https://www.linkedin.com/company/push-quantum/",
+        // TODO: Add the talk title and an event photo.
+    },
+
+    {
+        slug: "festival-der-zukunft-zamanand-2025",
+        title: "Festival der Zukunft & Zamanand Festival 2025",
+        shortDescription:
+            "The Quanten(t)räume team brought hands-on quantum outreach to the Festival der Zukunft and the Zamanand Festival.",
+        image: PH2,
+        tags: ["Outreach"],
+        date: "Summer 2025",
+        dateISO: "2025-07-01",
+        isPast: true,
+        learnMoreUrl: "https://www.linkedin.com/company/push-quantum/",
+        // TODO: Confirm both dates, split this into two entries, and add the event photos.
+    },
+
+    {
+        slug: "quantum-tuesday-tandem-talks-2025",
+        title: "Quantum Tuesday Tandem Talks: Quantum Tech and Sustainability",
+        shortDescription:
+            "Laura Rojo Guerrero and Jannik Pflieger showed what quantum hardware looks like and where quantum technologies can support sustainability.",
+        image: PH3,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Spring - Summer 2025",
+        dateISO: "2025-06-01",
+        isPast: true,
+        learnMoreUrl:
+            "https://www.deutsches-museum.de/museumsinsel/programm/veranstaltung/quantendienstag",
+        // TODO: Confirm the individual dates and split the tandem talks into one entry per date.
+    },
+
+    {
+        slug: "quantum-tuesday-technoseum-quantum-chess-2025",
+        title: "Quantum Tuesday at TECHNOSEUM: Quantum Chess",
+        shortDescription:
+            "At PushQuantum's first Quantum Tuesday in Mannheim, visitors used Quantum Chess to play their way into superposition.",
+        image: PH4,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Tuesday 1 April, 2025",
+        dateISO: "2025-04-01",
+        isPast: true,
+        learnMoreUrl: "https://www.technoseum.de/quantentraeume/",
+    },
+
+    {
+        slug: "quantum-weekend-deutsches-museum-2025",
+        title: "Quantum Weekend at the Deutsches Museum",
+        shortDescription:
+            "Interactive booths and a PushQuantum talk celebrated 100 years of quantum mechanics together with Munich's quantum community.",
+        image: PH1,
+        tags: ["Outreach"],
+        date: "Saturday 22 - Sunday 23 February, 2025",
+        dateISO: "2025-02-22",
+        isPast: true,
+        learnMoreUrl:
+            "https://www.deutsches-museum.de/museumsinsel/programm/veranstaltung/quantenwochenende",
+        heroDescription:
+            "PushQuantum joined MCQST, MQV and PhotonLab for interactive booths, while Leart Zuka presented **Bits to Qubits** and explored the potential of superposition and entanglement.",
+        // TODO: Replace the placeholder with a photo from the Quantum Weekend.
+    },
+
+    {
+        slug: "quantum-tuesday-25th-edition-2025",
+        title: "25th Quantum Tuesday: Quantum, What Is That?",
+        shortDescription:
+            "Richard Milbradt introduced the quantum world for the series' 25th edition, followed by PhotonLab and a live quantum computer demonstrator.",
+        image: PH2,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Tuesday 21 January, 2025",
+        dateISO: "2025-01-21",
+        isPast: true,
+        learnMoreUrl:
+            "https://www.deutsches-museum.de/museumsinsel/aktuell/unser-quantendienstag-feiert-25-geburtstag",
     },
 
     {
@@ -618,6 +888,61 @@ export const events: EventData[] = [
             whatToExpect:
                 "A company presentation followed by plenty of time to ask questions and chat with the team over free drinks and snacks.",
         },
+    },
+
+    {
+        slug: "quantum-tuesday-superposition-quantum-chess-2024",
+        title: "Quantum Tuesday: Exploring Superposition with Quantum Chess",
+        shortDescription:
+            "Visitors at the Deutsches Museum learned about superposition hands-on by playing Quantum Chess with PushQuantum members.",
+        image: PH3,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Late 2024",
+        dateISO: "2024-11-01",
+        isPast: true,
+        learnMoreUrl: "https://www.linkedin.com/company/push-quantum/",
+        // TODO: Confirm the exact event date; dateISO currently provides an approximate sort date.
+    },
+
+    {
+        slug: "first-quantum-tuesday-superposition-2024",
+        title: "First Quantum Tuesday: Flash Talk on Superposition",
+        shortDescription:
+            "PushQuantum gave a flash talk on superposition at the launch of Quantum Tuesday, followed by PhotonLab's quantum computer demonstrator.",
+        image: PH4,
+        tags: ["Quantum Tuesday", "Outreach"],
+        date: "Tuesday 6 August, 2024",
+        dateISO: "2024-08-06",
+        isPast: true,
+        learnMoreUrl:
+            "https://www.deutsches-museum.de/museum/presse/meldung/aus-quantentraeumen-zukunft-machen",
+    },
+
+    {
+        slug: "qei-workshop-2024",
+        title: "QEI Workshop",
+        shortDescription:
+            "A Quantum Energy Initiative workshop in Garching focused on developing a performance-per-watt benchmark for quantum computers.",
+        image: PH1,
+        tags: ["Sustainability", "Workshop"],
+        date: "Friday 5 July, 2024",
+        dateISO: "2024-07-05",
+        isPast: true,
+        learnMoreUrl: "https://www.pushquantum.tech/qei-workshop-agenda",
+    },
+
+    {
+        slug: "pushquantum-retreat-reitenhaslach-2024",
+        title: "PushQuantum Retreat Reitenhaslach 2024",
+        shortDescription:
+            "The first PushQuantum retreat brought members together for a weekend of planning, connection and recharging in Reitenhaslach.",
+        image: PH2,
+        tags: ["Members only", "Community"],
+        date: "2024",
+        dateISO: "2024-01-01",
+        isPast: true,
+        learnMoreUrl: "https://www.linkedin.com/company/push-quantum/",
+        // TODO: Confirm the exact retreat date and add photos from the LinkedIn post.
     },
 
     {
@@ -787,11 +1112,15 @@ export function getHighlightEvents(): EventData[] {
 }
 
 export function getUpcomingEvents(): EventData[] {
-    return events.filter((e) => !e.isPast && !e.isHighlight);
+    return events
+        .filter((e) => !e.isPast && !e.isHighlight)
+        .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
 }
 
 export function getPastEvents(): EventData[] {
-    return events.filter((e) => e.isPast);
+    return events
+        .filter((e) => e.isPast)
+        .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 }
 
 export function getEventBySlug(slug: string): EventData | undefined {

@@ -59,7 +59,7 @@ function EventCard({ event }: { event: EventData }) {
                         </Link>
                     )}
                     <Link
-                        href={`/events/${event.slug}`}
+                        href={event.learnMoreUrl ?? `/events/${event.slug}`}
                         className="text-sm font-medium text-pq-dark-purple border border-pq-dark-purple rounded-full px-5 py-1.5 hover:bg-pq-dark-purple hover:text-white transition-colors"
                     >
                         Learn more

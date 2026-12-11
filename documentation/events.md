@@ -92,6 +92,7 @@ The single-event page is assembled from these optional blocks **in this order**.
 | --- | --- | --- |
 | `heroDescription` | The hero paragraph (supports **bold**, see below) | falls back to `shortDescription` |
 | `signUpUrl` | "Sign up" buttons (hero, key facts, FAQ, contact) | omitted |
+| `learnMoreUrl` | Overrides the listing card's "Learn more" destination (internal or external URL) | links to `/events/<slug>` |
 | `keyFacts` | The "Key facts" block (When / Where / For whom / What to expect) | field omitted |
 | `gallery` | An "Event impressions" photo grid | field omitted or empty |
 | `agenda` | The "Agenda" accordion | field omitted or empty |

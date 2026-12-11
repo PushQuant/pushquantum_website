@@ -22,6 +22,7 @@ const VALID_TAGS: EventTag[] = [
     "Entrepreneurship",
     "Community",
     "Outreach",
+    "Quantum Tuesday",
     "Professional Develpoment",
     "Leadership",
     "Hackathon",
@@ -95,6 +96,14 @@ describe("events-data: collection", () => {
             expect(getEventBySlug(e.slug)?.slug).toBe(e.slug);
         }
     });
+
+    it("sorts upcoming events chronologically and past events newest first", () => {
+        const upcomingDates = getUpcomingEvents().map((e) => e.dateISO);
+        const pastDates = getPastEvents().map((e) => e.dateISO);
+
+        expect(upcomingDates).toEqual([...upcomingDates].sort());
+        expect(pastDates).toEqual([...pastDates].sort().reverse());
+    });
 });
 
 // ==================================================================
@@ -155,6 +164,8 @@ describe.each(events.map((e) => [e.slug, e] as const))(
                 expect(isNonEmptyString(event.heroDescription)).toBe(true);
             if (event.signUpUrl !== undefined)
                 expect(isNonEmptyString(event.signUpUrl)).toBe(true);
+            if (event.learnMoreUrl !== undefined)
+                expect(isNonEmptyString(event.learnMoreUrl)).toBe(true);
         });
 
         it("has a valid keyFacts block (if present)", () => {
